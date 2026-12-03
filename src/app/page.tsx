@@ -726,14 +726,20 @@ export default function Home() {
               </a>
             </div>
 
-            <div ref={contributionsRef} className="overflow-x-auto pb-1 [scrollbar-width:thin]">
-              <div className="min-w-[44rem]">
+            <div
+              ref={contributionsRef}
+              className="overflow-x-auto [scrollbar-width:none] md:overflow-visible [&::-webkit-scrollbar]:hidden"
+            >
+              <div className="min-w-[44rem] md:min-w-0">
                 <div
-                  className="mb-2 grid text-[13px] text-white/75"
+                  className="mb-2 grid overflow-hidden text-[13px] text-white/75"
                   style={{ gridTemplateColumns: `repeat(${weekCount}, minmax(0, 1fr))`, columnGap: "4px" }}
                 >
                   {contributionData.monthLabels.map((month) => (
-                    <span key={`${month.label}-${month.col}`} className="row-start-1 whitespace-nowrap" style={{ gridColumnStart: month.col + 1 }}>
+                    <span key={`${month.label}-${month.col}`} className="row-start-1 whitespace-nowrap"
+                      // Span 3 weeks and clamp to the grid so the last label never overflows.
+                      style={{ gridColumn: `${Math.min(month.col, Math.max(weekCount - 3, 0)) + 1} / span 3` }}
+                    >
                       {month.label}
                     </span>
                   ))}

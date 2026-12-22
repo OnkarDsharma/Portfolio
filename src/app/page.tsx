@@ -62,7 +62,7 @@ const folderData: { title: string; projects: Project[] }[] = [
             title: "Add API support for posting experiment comments",
             status: "merged",
             url: "https://github.com/growthbook/growthbook/pull/6526",
-            meta: "TypeScript, Node.js, REST API, OpenAPI | Merged Sep 2026 | Closes #6478",
+            meta: "TypeScript, Node.js, REST API, OpenAPI | Closes #6478",
             tags: ["REST API", "Backend", "OpenAPI"],
             details: `
 • Added a new public REST endpoint, \`POST /api/v1/experiments/:id/comment\`, so comments can be posted on experiments programmatically; before this it was only possible through the UI.
@@ -78,7 +78,7 @@ const folderData: { title: string; projects: Project[] }[] = [
             title: "fix(saved-groups): reset pagination to page 1 when search filter changes",
             status: "merged",
             url: "https://github.com/growthbook/growthbook/pull/6904",
-            meta: "TypeScript, React | Merged Sep 2026 | Fixes #6889",
+            meta: "TypeScript, React | Fixes #6889",
             tags: ["React", "Frontend", "Bug Fix"],
             details: `
 • Fixed a bug on the Saved Groups "ID List" page where a search returned no results if the user was on any page other than page 1.
@@ -94,7 +94,7 @@ const folderData: { title: string; projects: Project[] }[] = [
             title: "Add namespace info to Start Experiment modal summary",
             status: "closed",
             url: "https://github.com/growthbook/growthbook/pull/6596",
-            meta: "TypeScript, React | Closed Oct 2026 | For #6594",
+            meta: "TypeScript, React | For #6594",
             tags: ["React", "Frontend", "UX"],
             details: `
 • Added namespace targeting to the Summary section of the Start Experiment confirmation modal, which previously listed Traffic, Attribute Targeting, Saved Groups and Prerequisites but never mentioned namespaces.
@@ -109,7 +109,7 @@ const folderData: { title: string; projects: Project[] }[] = [
             title: "feat: add configurable maximum number of goal metrics per experiment",
             status: "open",
             url: "https://github.com/growthbook/growthbook/pull/7347",
-            meta: "TypeScript, React, Node.js | Opened Oct 2026 | Closes #7317",
+            meta: "TypeScript, React, Node.js | Closes #7317",
             tags: ["Full Stack", "Validation", "Testing"],
             details: `
 • Added an organization setting, \`maxGoalMetricsPerExperiment\`, so teams can cap how many goal metrics an experiment tracks, which helps avoid false discoveries from having too many primary outcomes.
@@ -125,7 +125,7 @@ const folderData: { title: string; projects: Project[] }[] = [
             title: "Add ownerName to experiment API responses",
             status: "open",
             url: "https://github.com/growthbook/growthbook/pull/6469",
-            meta: "TypeScript, Node.js, REST API | Opened Jul 2026 | Fixes #6435",
+            meta: "TypeScript, Node.js, REST API | Fixes #6435",
             tags: ["REST API", "Backend", "Caching"],
             details: `
 • Added the owner's display name (\`ownerName\`) to experiment API responses alongside the raw \`owner\` user ID and \`ownerEmail\`, so the GrowthBook MCP server can show a readable creator instead of an ID.

@@ -140,7 +140,7 @@ const folderData: { title: string; projects: Project[] }[] = [
       {
         id: "osc-runanywhere",
         image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80",
-        title: "RunAnywhere AI",
+        title: "RunAnywhere AI (YCW26)",
         summary: "Open Source Contribution | 1 PR: 1 merged",
         // Not shown: projects with `prs` render a per-PR carousel instead.
         details: "",

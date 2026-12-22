@@ -138,6 +138,35 @@ const folderData: { title: string; projects: Project[] }[] = [
         ],
       },
       {
+        id: "osc-runanywhere",
+        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80",
+        title: "RunAnywhere AI",
+        summary: "Open Source Contribution | 1 PR: 1 merged",
+        // Not shown: projects with `prs` render a per-PR carousel instead.
+        details: "",
+        repoUrl: "https://github.com/RunanywhereAI/runanywhere-sdks",
+        highlights: [],
+        tags: ["Swift", "C/C++", "C ABI", "SDK"],
+        prs: [
+          {
+            number: 1049,
+            title: "fix(swift): wire setLogLevel and configureLogging into commons logger",
+            status: "merged",
+            url: "https://github.com/RunanywhereAI/runanywhere-sdks/pull/1049",
+            meta: "Swift, C/C++, C ABI | Closes #996",
+            tags: ["Swift", "Logging", "Bug Fix"],
+            details: `
+• Fixed the Swift SDK's \`RunAnywhere.setLogLevel(_:)\` and \`configureLogging(_:)\`, which only changed Swift-side state and never forwarded the minimum log level across the C ABI to the C++ commons logger (\`rac_logger_set_min_level\`).
+• Without it, native \`RAC_LOG_*\` statements kept filtering at commons' default \`RAC_LOG_INFO\`, and the MLX runtime log filter (which reads \`rac_logger_get_min_level()\`) ignored the app's level: \`.debug\` couldn't surface MLX debug logs and \`.error\` couldn't silence info/warning output on stderr.
+• Added type-safe bidirectional mappings between the proto \`RALogLevel\` and the C ABI \`rac_log_level_t\` (\`RALogLevel.racLogLevel\` / \`rac_log_level_t.raLogLevel\`), avoiding fragile integer clamping or unsafe pointer casts.
+• Made \`Logging.configure(_:)\` and \`Logging.setMinLogLevel(_:)\` forward to \`rac_logger_set_min_level\`, so \`setLogLevel\`, \`configureLogging\` and \`setDebugMode\` all keep commons in sync.
+• Added \`LoggingParityTests\` covering the full enum mapping and verifying each public API updates \`rac_logger_get_min_level()\`, with teardown resetting to \`.info\` to avoid test-order side effects.
+• Audited the Kotlin, Flutter, React Native and Web SDKs for the same gap and documented companion follow-ups to expose \`rac_logger_set_min_level\` in their native bridges.
+`,
+          },
+        ],
+      },
+      {
         id: "osc-5",
         image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80",
         title: "ParadeDB (YCS23): max_expansions for Fuzzy Search",

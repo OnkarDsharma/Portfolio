@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import type { PullRequest } from "@/components/ui/3d-folder";
 
@@ -57,17 +57,26 @@ export function PrCarousel({ prs, renderDetails }: PrCarouselProps) {
     if (pageTarget < 80) window.scrollBy({ top: pageTarget - 80, behavior: "smooth" });
   };
 
+  // Listen on the window so ←/→ work without first clicking into the card.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const target = event.target;
+      if (target instanceof Element && target.closest("input, textarea, select, [contenteditable=''], [contenteditable='true']")) return;
+      if (event.key === "ArrowLeft") go(index - 1);
+      else if (event.key === "ArrowRight") go(index + 1);
+      else return;
+      event.preventDefault();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
+
   const arrowClass =
     "inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/10 bg-[#0b0d12] text-white dark:border-white/10 dark:bg-[#f3e6d8] dark:text-[#1a1512] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-30";
 
   return (
-    <div
-      className="flex flex-col gap-4"
-      onKeyDown={(event) => {
-        if (event.key === "ArrowLeft") go(index - 1);
-        if (event.key === "ArrowRight") go(index + 1);
-      }}
-    >
+    <div className="flex flex-col gap-4">
       <article
         ref={cardRef}
         aria-roledescription="slide"

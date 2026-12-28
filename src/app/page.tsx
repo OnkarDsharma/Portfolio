@@ -141,13 +141,28 @@ const folderData: { title: string; projects: Project[] }[] = [
         id: "osc-runanywhere",
         image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80",
         title: "RunAnywhere AI (YCW26)",
-        summary: "Open Source Contribution | 1 PR: 1 merged",
+        summary: "Open Source Contribution | 2 PRs: 2 merged",
         // Not shown: projects with `prs` render a per-PR carousel instead.
         details: "",
         repoUrl: "https://github.com/RunanywhereAI/runanywhere-sdks",
         highlights: [],
-        tags: ["Swift", "C/C++", "C ABI", "SDK"],
+        tags: ["Swift", "Kotlin", "C/C++", "JNI", "SDK"],
         prs: [
+          {
+            number: 1605,
+            title: "fix(jni): clear pending listener exceptions in native-thread callbacks",
+            status: "merged",
+            url: "https://github.com/RunanywhereAI/runanywhere-sdks/pull/1605",
+            meta: "Kotlin, C++, JNI | Closes #1570",
+            tags: ["JNI", "Kotlin", "Bug Fix"],
+            details: `
+• Fixed a crash in the Kotlin SDK: when a download progress or SDK event listener threw, the JNI layer left the Java exception pending, and since these callbacks run on native threads with no Java caller, the next JNI call on that thread aborted the app under CheckJNI with an error pointing away from the real cause.
+• Added a \`clearListenerException\` helper in \`runanywhere_commons_jni.cpp\` that logs, describes and clears the pending exception, called only in \`sdk_event_jni_callback\` and \`download_proto_jni_callback\`.
+• Left the shared \`invokeProtoListener\` helper unchanged, so streaming calls running on the Java caller's own thread still pass the listener's exception back to that caller.
+• Added an internal \`invokeListener\` helper in Kotlin so \`CppBridgeDownload.setProgressCallback\` and \`CppBridgeSDKEventStream.subscribe\` catch and log exceptions from the caller's lambda, keeping later updates flowing; an \`Error\` still reaches JNI, which clears it.
+• Verified with a JVM harness under \`-Xcheck:jni\` against a real desktop \`librunanywhere_jni.so\` build, driving callbacks from Java and native \`std::thread\`s: 10–12 "JNI call made with exception pending" violations per test before the fix, 0 after.
+`,
+          },
           {
             number: 1049,
             title: "fix(swift): wire setLogLevel and configureLogging into commons logger",

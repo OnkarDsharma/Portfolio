@@ -141,12 +141,12 @@ const folderData: { title: string; projects: Project[] }[] = [
         id: "osc-runanywhere",
         image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80",
         title: "RunAnywhere AI (YCW26)",
-        summary: "Open Source Contribution | 2 PRs: 2 merged",
+        summary: "Open Source Contribution | 4 PRs: 2 merged, 2 open",
         // Not shown: projects with `prs` render a per-PR carousel instead.
         details: "",
         repoUrl: "https://github.com/RunanywhereAI/runanywhere-sdks",
         highlights: [],
-        tags: ["Swift", "Kotlin", "C/C++", "JNI", "SDK"],
+        tags: ["Swift", "Kotlin", "C/C++", "JNI", "LLM"],
         prs: [
           {
             number: 1605,
@@ -177,6 +177,35 @@ const folderData: { title: string; projects: Project[] }[] = [
 • Made \`Logging.configure(_:)\` and \`Logging.setMinLogLevel(_:)\` forward to \`rac_logger_set_min_level\`, so \`setLogLevel\`, \`configureLogging\` and \`setDebugMode\` all keep commons in sync.
 • Added \`LoggingParityTests\` covering the full enum mapping and verifying each public API updates \`rac_logger_get_min_level()\`, with teardown resetting to \`.info\` to avoid test-order side effects.
 • Audited the Kotlin, Flutter, React Native and Web SDKs for the same gap and documented companion follow-ups to expose \`rac_logger_set_min_level\` in their native bridges.
+`,
+          },
+          {
+            number: 1721,
+            title: "fix(llm): compile $ref, oneOf and allOf in schema grammars",
+            status: "open",
+            url: "https://github.com/RunanywhereAI/runanywhere-sdks/pull/1721",
+            meta: "C++, JSON Schema, GBNF, llama.cpp | Part of #1701",
+            tags: ["LLM", "Structured Output", "Compilers"],
+            details: `
+• Fixed the JSON Schema → GBNF grammar compiler behind structured LLM output, which only understood \`anyOf\`, \`const\`, \`enum\` and \`type\` and compiled everything else to a plain string rule; a root \`$ref\` to an object made the decoder emit a JSON string while the prompt asked for an object.
+• Added local \`$ref\` resolution (\`#/$defs\`, \`definitions\`, any JSON pointer with \`~0\`/\`~1\` escapes and percent-encoding), compiling each target to one shared rule so repeated refs stay linear and recursive schemas (trees, linked lists) become recursive GBNF rules.
+• Compiled \`oneOf\` as an alternation and implemented \`allOf\` merging (properties, required, per-property schemas, \`integer\` + \`number\` → \`integer\`), failing on conflicting \`type\`/\`const\`/\`enum\` instead of silently dropping constraints.
+• Made inexpressible schemas return errors instead of a string rule, including grammars a decoder could never finish: input-free reference cycles (left recursion llama.cpp rejects at generation time) and recursion with no finite instance, plus depth (128) and rule-count (4096) limits.
+• Added 20 new test cases (29/29, full ctest 113/113), checked the grammars against llama.cpp's own parser and matcher, and ran ~20 adversarial schemas under ASan/UBSan with no findings and each under 10 ms.
+`,
+          },
+          {
+            number: 1720,
+            title: "test(swift): make the live RAG Solutions event sink @Sendable",
+            status: "open",
+            url: "https://github.com/RunanywhereAI/runanywhere-sdks/pull/1720",
+            meta: "Swift 6, Concurrency, Combine | Fixes #1706",
+            tags: ["Swift", "Concurrency", "Testing"],
+            details: `
+• Traced a Swift 6 runtime isolation trap in a \`@MainActor\` RAG test: the \`eventBus.ragEvents.sink\` closure inherited main-actor isolation, but the Solutions retrieve step publishes from a native worker thread and \`EventBus\` forwards with no scheduler hop.
+• Marked the sink closure \`@Sendable\` so it no longer inherits main-actor isolation; it only reads a \`Sendable\` proto event and calls the thread-safe \`XCTestExpectation.fulfill()\`.
+• Chose this over \`.receive(on: DispatchQueue.main)\` so the test doesn't depend on the main actor being free and keeps the synchronous delivery ordering from #1685.
+• Without a Mac, reproduced each link on Linux: the trap and fix in a Swift 6.2 container with a Combine-like stand-in and with OpenCombine using \`EventBus\`'s exact publisher chain, and confirmed in the C++ core that the RAG event arrives on a worker thread.
 `,
           },
         ],
